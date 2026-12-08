@@ -1,3 +1,9 @@
 Verification/work/
 .DS_Store
 build/
+target/
+.rune-sdk/
+.tools/
+artifacts/
+.idea/
+__pycache__/

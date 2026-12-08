@@ -1,0 +1,51 @@
+[package]
+name = "rebased-localize"
+version = "0.2.0"
+edition = "2024"
+description = "Export bundled JetBrains language packs for Rebased"
+license = "MIT"
+
+[features]
+default = ["gui"]
+gui = ["dep:rune", "dep:rune-kit", "dep:rfd", "dep:open", "dep:arboard"]
+
+[dependencies]
+anyhow = "1"
+dirs = "6"
+roxmltree = "0.21"
+serde_json = "1"
+sha2 = "0.10"
+tempfile = "3"
+walkdir = "2"
+zip = { version = "2.4", default-features = false, features = ["deflate"] }
+plist = "1"
+rune = { git = "https://github.com/anomalyco/rune", rev = "86c9e3dfa3f930455ac4ecea2ae1ee7f7da1fe90", features = ["segmenter-dictionaries"], optional = true }
+rune-kit = { git = "https://github.com/anomalyco/rune", rev = "86c9e3dfa3f930455ac4ecea2ae1ee7f7da1fe90", default-features = false, optional = true }
+rfd = { version = "0.15", optional = true }
+open = { version = "5", optional = true }
+arboard = { version = "3", optional = true }
+
+[target.'cfg(windows)'.dependencies]
+winapi-util = "0.1"
+
+[patch.crates-io]
+winit = { git = "https://github.com/anomalyco/rune", rev = "86c9e3dfa3f930455ac4ecea2ae1ee7f7da1fe90" }
+sctk-adwaita = { git = "https://github.com/anomalyco/rune", rev = "86c9e3dfa3f930455ac4ecea2ae1ee7f7da1fe90" }
+parley_engine = { git = "https://github.com/anomalyco/rune", rev = "86c9e3dfa3f930455ac4ecea2ae1ee7f7da1fe90" }
+wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "86c9e3dfa3f930455ac4ecea2ae1ee7f7da1fe90" }
+naga = { git = "https://github.com/anomalyco/rune", rev = "86c9e3dfa3f930455ac4ecea2ae1ee7f7da1fe90" }
+accesskit_windows = { git = "https://github.com/anomalyco/rune", rev = "86c9e3dfa3f930455ac4ecea2ae1ee7f7da1fe90" }
+accesskit_macos = { git = "https://github.com/anomalyco/rune", rev = "86c9e3dfa3f930455ac4ecea2ae1ee7f7da1fe90" }
+accesskit_atspi_common = { git = "https://github.com/anomalyco/rune", rev = "86c9e3dfa3f930455ac4ecea2ae1ee7f7da1fe90" }
+accesskit_unix = { git = "https://github.com/anomalyco/rune", rev = "86c9e3dfa3f930455ac4ecea2ae1ee7f7da1fe90" }
+
+[profile.dev]
+debug = 1
+
+[profile.release]
+strip = true
+
+[[bin]]
+name = "rebased-localize"
+path = "src/main.rs"
+required-features = ["gui"]
